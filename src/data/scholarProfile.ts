@@ -61,7 +61,7 @@ export const scholarProfile: ScholarProfile = {
   citationName: 'Deodato V. Bastos Neto',
   shortName: 'Deodato Bastos',
   roleTitle: 'PhD Researcher in Machine Learning',
-  location: 'France (Montpellier / Paris region)',
+  location: 'Paris / Montpellier, France',
   email: 'dvasconcelosbastos@ina.fr',
   bioParagraphs: [
     'I am a PhD researcher in Machine Learning working on Interactive Latent Concept Retrieval (ILCR), jointly affiliated with the Institut National de l’Audiovisuel (INA), the IROKO team (Inria / LIRMM), and the University of Montpellier. While my primary application context is large-scale cultural heritage archives at INA, the methods are designed to generalize to broader visual collections.',
