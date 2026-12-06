@@ -1,0 +1,123 @@
+---
+import ColorSchemeToggle from './ColorSchemeToggle.astro';
+import { scholarProfile } from '../data/scholarProfile';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isRouteActive(targetHref: string, activePath: string): boolean {
+  const normalizedTarget = targetHref.replace(/\/$/, '') || '/';
+  const normalizedActive = activePath.replace(/\/$/, '') || '/';
+  return normalizedTarget === normalizedActive;
+}
+---
+
+<header class="site-header no-print">
+  <div class="page-shell site-header__inner">
+    <a class="site-brand" href="/">
+      <span class="site-brand__name">{scholarProfile.shortName}</span>
+      <span class="site-brand__meta">PhD Researcher · ML</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        {scholarProfile.navigation.map((entry) => {
+          const active = isRouteActive(entry.href, currentPath);
+          return (
+            <li>
+              <a
+                href={entry.href}
+                class:list={['site-nav__link', { 'site-nav__link--active': active }]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {entry.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <ColorSchemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-block-end: 1px solid var(--color-rule);
+    background-color: var(--color-paper);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 1rem 1.75rem;
+    padding-block: 1.1rem;
+  }
+
+  .site-brand {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .site-brand__name {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .site-brand__meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav__link {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink-secondary);
+    text-decoration: none;
+    border-block-end: 2px solid transparent;
+    transition:
+      color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .site-nav__link:hover {
+    color: var(--color-ink);
+  }
+
+  .site-nav__link--active {
+    color: var(--color-ink);
+    border-block-end-color: var(--color-accent);
+  }
+</style>

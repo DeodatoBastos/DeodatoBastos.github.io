@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import AcademicIcon from './AcademicIcon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  showHighlights?: boolean;
+}
+
+const { project, showHighlights = true } = Astro.props;
+const item = project.data;
+---
+
+<article class="project-card card-surface">
+  <header class="project-card__header">
+    <div class="project-card__eyebrow">
+      <span class="project-status">
+        {item.status === 'ongoing' ? 'Ongoing' : 'Completed'}
+      </span>
+      <span class="project-period">{item.period}</span>
+    </div>
+    <h3 class="project-card__title">{item.title}</h3>
+    <p class="project-card__institution">
+      {item.subtitle} · {item.institution}
+    </p>
+  </header>
+
+  <p class="project-card__summary">{item.summary}</p>
+
+  {showHighlights && (
+    <ul class="project-card__highlights">
+      {item.highlights.map((highlight) => (
+        <li>{highlight}</li>
+      ))}
+    </ul>
+  )}
+
+  <footer class="project-card__footer">
+    <ul class="tag-list" aria-label="Methods and technologies">
+      {item.methods.map((method) => (
+        <li class="tag-pill">{method}</li>
+      ))}
+    </ul>
+
+    {item.repoUrl && (
+      <a
+        class="editorial-button project-card__link"
+        href={item.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <AcademicIcon name="github" size={15} />
+        <span>Repository</span>
+      </a>
+    )}
+  </footer>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-card__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    margin-block-end: 0.45rem;
+  }
+
+  .project-status {
+    color: var(--color-accent-warm);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .project-card__title {
+    font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  }
+
+  .project-card__institution {
+    margin-block-start: 0.25rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .project-card__summary {
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+  }
+
+  .project-card__highlights {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .project-card__highlights li {
+    font-size: var(--text-sm);
+  }
+
+  .project-card__footer {
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--color-rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .project-card__link {
+    margin-inline-start: auto;
+  }
+</style>

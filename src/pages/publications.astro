@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import AcademicIcon from '../components/AcademicIcon.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { scholarProfile } from '../data/scholarProfile';
+import { groupPublicationsByYear } from '../lib/collectionSorters';
+
+const allPublications = await getCollection('publications');
+const yearBuckets = groupPublicationsByYear(
+  allPublications.map((entry) => ({
+    year: entry.data.year,
+    title: entry.data.title,
+    entry,
+  }))
+);
+
+const scholarLink = scholarProfile.links.find((link) => link.id === 'scholar');
+const orcidLink = scholarProfile.links.find((link) => link.id === 'orcid');
+---
+
+<EditorialLayout
+  title="Publications"
+  description="Peer-reviewed publications, conference presentations, and BibTeX citations for Deodato Vasconcelos Bastos Neto."
+>
+  <section class="page-intro">
+    <div class="page-shell">
+      <p class="section-eyebrow">Bibliography</p>
+      <h1>Publications &amp; Preprints</h1>
+      <p class="page-intro__lead">
+        Peer-reviewed papers and research outputs. For citation metrics and live indexing,
+        see my Google Scholar and ORCID profiles.
+      </p>
+
+      <div class="profile-actions">
+        {scholarLink && (
+          <a
+            class="editorial-button"
+            href={scholarLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <AcademicIcon name="scholar" size={15} />
+            <span>Google Scholar</span>
+          </a>
+        )}
+        {orcidLink && (
+          <a
+            class="editorial-button"
+            href={orcidLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <AcademicIcon name="orcid" size={15} />
+            <span>ORCID ({orcidLink.displayText})</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell bibliography-groups">
+      {yearBuckets.map((bucket) => (
+        <div class="year-group">
+          <h2 class="year-group__heading">{bucket.year}</h2>
+          <div class="year-group__entries">
+            {bucket.entries.map((wrapped) => (
+              <PublicationEntry publication={wrapped.entry} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-start: 1.4rem;
+  }
+
+  .bibliography-groups {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem 2rem;
+    align-items: start;
+  }
+
+  .year-group__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+    padding-block-start: 0.2rem;
+  }
+
+  @media (max-width: 700px) {
+    .year-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

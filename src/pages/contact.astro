@@ -1,0 +1,215 @@
+---
+import AcademicIcon from '../components/AcademicIcon.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { scholarProfile } from '../data/scholarProfile';
+---
+
+<EditorialLayout
+  title="Contact"
+  description="Contact details, institutional affiliations, and academic profiles for Deodato Vasconcelos Bastos Neto."
+>
+  <section class="page-intro">
+    <div class="page-shell">
+      <p class="section-eyebrow">Contact</p>
+      <h1>Get in Touch</h1>
+      <p class="page-intro__lead">
+        Feel free to reach out regarding interactive multimodal retrieval, vision-language
+        models, cultural heritage archives, or research collaborations.
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell contact-grid">
+      <article class="card-surface contact-card">
+        <p class="section-eyebrow">Direct Email</p>
+        <h2>{scholarProfile.email}</h2>
+        <p>
+          Institutional email at the Institut National de l’Audiovisuel (INA). This is the
+          best channel for academic and research inquiries.
+        </p>
+
+        <div class="contact-card__actions">
+          <a
+            class="editorial-button editorial-button--primary"
+            href={`mailto:${scholarProfile.email}`}
+          >
+            <AcademicIcon name="email" size={15} />
+            <span>Send Email</span>
+          </a>
+          <button
+            type="button"
+            class="editorial-button"
+            data-copy-email={scholarProfile.email}
+          >
+            <AcademicIcon name="copy" size={15} />
+            <span data-copy-email-label>Copy address</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="card-surface contact-card">
+        <p class="section-eyebrow">Academic Profiles</p>
+        <h2>Research Directory</h2>
+        <ul class="directory-list">
+          {scholarProfile.links
+            .filter((link) => link.id !== 'email')
+            .map((link) => (
+              <li class="directory-item">
+                <span class="directory-item__label">
+                  <AcademicIcon name={link.id} size={16} />
+                  <span>{link.label}</span>
+                </span>
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.displayText}
+                </a>
+              </li>
+            ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Affiliations</p>
+          <h2>Where I Work</h2>
+        </div>
+      </div>
+
+      <ul class="affiliations-list">
+        {scholarProfile.affiliations.map((affiliation) => (
+          <li class="affiliation-row">
+            <strong>{affiliation.name}</strong>
+            <span>{affiliation.role}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.35rem;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .contact-card h2 {
+    font-size: var(--text-xl);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-card p {
+    font-size: var(--text-sm);
+  }
+
+  .contact-card__actions {
+    margin-block-start: auto;
+    padding-block-start: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .directory-list {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .directory-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--color-rule);
+    font-size: var(--text-sm);
+  }
+
+  .directory-item:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .directory-item__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .affiliations-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .affiliation-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--color-rule);
+    font-size: var(--text-sm);
+  }
+
+  .affiliation-row:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .affiliation-row strong {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .affiliation-row span {
+    color: var(--color-ink-muted);
+  }
+</style>
+
+<script>
+  import { copyTextWithPort } from '../lib/clipboardCopy';
+
+  function bindEmailCopyButton(): void {
+    const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    if (button === null) {
+      return;
+    }
+    button.addEventListener('click', async () => {
+      const email = button.dataset.copyEmail ?? '';
+      const label = button.querySelector<HTMLElement>('[data-copy-email-label]');
+      if (!email || !navigator.clipboard || !label) {
+        return;
+      }
+      const outcome = await copyTextWithPort(email, navigator.clipboard);
+      label.textContent = outcome.copied ? 'Copied' : 'Copy failed';
+      window.setTimeout(() => {
+        label.textContent = 'Copy address';
+      }, 1800);
+    });
+  }
+
+  bindEmailCopyButton();
+</script>

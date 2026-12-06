@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Deodato Bastos monogram">
+  <style>
+    .bg { fill: #FAF8F5; stroke: #1E4D6B; }
+    .txt { fill: #1C1B18; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141311; stroke: #7AB8D9; }
+      .txt { fill: #F2EFE9; }
+    }
+  </style>
+  <rect class="bg" x="3" y="3" width="58" height="58" rx="10" stroke-width="3" />
+  <text
+    class="txt"
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="27"
+    font-weight="600"
+    letter-spacing="-0.5"
+  >DB</text>
+</svg>

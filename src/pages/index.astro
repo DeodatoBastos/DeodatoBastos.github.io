@@ -1,0 +1,378 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import portraitImage from '../assets/portrait.jpg';
+import AcademicIcon from '../components/AcademicIcon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PublicationEntry from '../components/PublicationEntry.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { scholarProfile } from '../data/scholarProfile';
+import {
+  sortProjectsByRelevance,
+  sortPublicationsDescending,
+} from '../lib/collectionSorters';
+
+const allPublications = await getCollection('publications');
+const sortedPublications = sortPublicationsDescending(
+  allPublications.map((entry) => ({
+    year: entry.data.year,
+    title: entry.data.title,
+    entry,
+  }))
+).map((wrapped) => wrapped.entry);
+
+const allProjects = await getCollection('projects');
+const featuredProjects = sortProjectsByRelevance(
+  allProjects
+    .filter((entry) => entry.data.featured)
+    .map((entry) => ({
+      featured: entry.data.featured,
+      status: entry.data.status,
+      startYear: entry.data.startYear,
+      endYear: entry.data.endYear,
+      title: entry.data.title,
+      entry,
+    }))
+)
+  .slice(0, 4)
+  .map((wrapped) => wrapped.entry);
+---
+
+<EditorialLayout
+  title={scholarProfile.fullName}
+  description="Academic homepage of Deodato Vasconcelos Bastos Neto, PhD Researcher in Machine Learning at INA, IROKO (Inria / LIRMM), and the University of Montpellier."
+>
+  <section class="hero-section">
+    <div class="page-shell hero-grid">
+      <div class="hero-content">
+        <p class="section-eyebrow">PhD Researcher · Machine Learning</p>
+        <h1>{scholarProfile.fullName}</h1>
+        <p class="hero-affiliations">
+          <a href="https://www.ina.fr/" target="_blank" rel="noopener noreferrer">
+            INA
+          </a>
+          {' · '}
+          <a href="https://www.lirmm.fr/" target="_blank" rel="noopener noreferrer">
+            IROKO (Inria / LIRMM)
+          </a>
+          {' · '}
+          <a
+            href="https://www.umontpellier.fr/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            University of Montpellier
+          </a>
+        </p>
+
+        <div class="prose-block hero-bio">
+          {scholarProfile.bioParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <ul class="hero-links" aria-label="Contact and academic profiles">
+          {scholarProfile.links.map((link) => (
+            <li>
+              <a
+                class="editorial-button"
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                <AcademicIcon name={link.id} size={15} />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <figure class="hero-portrait">
+        <Image
+          src={portraitImage}
+          alt={`Portrait of ${scholarProfile.fullName}`}
+          widths={[320, 480, 640]}
+          sizes="(max-width: 780px) 220px, 260px"
+          format="webp"
+          quality={86}
+          loading="eager"
+          fetchpriority="high"
+          class="hero-portrait__img"
+        />
+        <figcaption class="hero-portrait__caption">
+          <span>Montpellier / Paris, France</span>
+          <a href={`mailto:${scholarProfile.email}`}>{scholarProfile.email}</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="page-shell hero-interests">
+      <h2 class="sr-only">Research Interests</h2>
+      <ul class="tag-list" aria-label="Research interests">
+        {scholarProfile.researchInterests.map((interest) => (
+          <li class="tag-pill">{interest}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">
+            Doctoral Research · {scholarProfile.doctoralResearch.period}
+          </p>
+          <h2>{scholarProfile.doctoralResearch.title}</h2>
+        </div>
+        <a class="section-link" href="/research/">
+          Read full research overview
+        </a>
+      </div>
+
+      <p class="research-lead">{scholarProfile.doctoralResearch.leadSummary}</p>
+
+      <div class="pillar-grid">
+        {scholarProfile.doctoralResearch.pillars.map((pillar) => (
+          <article class="pillar-card card-surface">
+            <span class="pillar-card__number">{pillar.number}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Publications</p>
+          <h2>Selected Publications</h2>
+        </div>
+        <a class="section-link" href="/publications/">
+          All publications &amp; BibTeX
+        </a>
+      </div>
+
+      <div class="publications-list">
+        {sortedPublications.map((publication) => (
+          <PublicationEntry publication={publication} compact={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Selected Work</p>
+          <h2>Research &amp; Projects</h2>
+        </div>
+        <a class="section-link" href="/projects/">
+          Explore all projects
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} showHighlights={false} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Timeline</p>
+          <h2>Recent Milestones</h2>
+        </div>
+        <a class="section-link" href="/cv/">
+          View full CV
+        </a>
+      </div>
+
+      <ol class="milestones-list">
+        {scholarProfile.milestones.map((milestone) => (
+          <li class="milestone-item">
+            <span class="milestone-item__date">{milestone.dateLabel}</span>
+            <div class="milestone-item__body">
+              <h3>{milestone.headline}</h3>
+              <p>{milestone.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .hero-section {
+    padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem)
+      clamp(2rem, 1.5rem + 1.5vw, 3.25rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+    gap: 2.25rem 3rem;
+    align-items: start;
+  }
+
+  .hero-affiliations {
+    margin-block-start: 0.75rem;
+    font-size: var(--text-lg);
+    color: var(--color-ink-secondary);
+  }
+
+  .hero-affiliations a {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-rule);
+  }
+
+  .hero-affiliations a:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  .hero-bio {
+    margin-block-start: 1.5rem;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+  }
+
+  .hero-portrait {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .hero-portrait__img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 18%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-rule);
+    background-color: var(--color-surface);
+  }
+
+  .hero-portrait__caption {
+    display: grid;
+    gap: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .hero-interests {
+    margin-block-start: 2.25rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  .research-lead {
+    font-size: var(--text-lg);
+    max-inline-size: var(--measure-prose);
+    margin-block-end: 1.75rem;
+  }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .pillar-card {
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+  }
+
+  .pillar-card__number {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-warm);
+    letter-spacing: 0.08em;
+  }
+
+  .pillar-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .pillar-card p {
+    font-size: var(--text-sm);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .milestones-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .milestone-item {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .milestone-item:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .milestone-item__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    padding-block-start: 0.25rem;
+  }
+
+  .milestone-item__body h3 {
+    font-size: 1.15rem;
+  }
+
+  .milestone-item__body p {
+    margin-block-start: 0.3rem;
+    font-size: var(--text-sm);
+    max-inline-size: var(--measure-prose);
+  }
+
+  @media (max-width: 780px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-portrait {
+      max-inline-size: 230px;
+    }
+
+    .milestone-item {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

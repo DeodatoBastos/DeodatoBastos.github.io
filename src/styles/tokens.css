@@ -1,0 +1,162 @@
+:root {
+  /* Raw light/dark palette tokens — warm archival paper and deep ink */
+  --paper-light: #faf8f5;
+  --paper-dark: #141311;
+  --surface-light: #f1ede6;
+  --surface-dark: #1d1b18;
+  --surface-raised-light: #e9e4da;
+  --surface-raised-dark: #26231f;
+
+  --ink-primary-light: #1c1b18;
+  --ink-primary-dark: #f2efe9;
+  --ink-secondary-light: #4f4b45;
+  --ink-secondary-dark: #bbb5a9;
+  --ink-muted-light: #5c5750;
+  --ink-muted-dark: #9c9589;
+
+  --accent-light: #1b4965;
+  --accent-dark: #7db9da;
+  --accent-strong-light: #13354a;
+  --accent-strong-dark: #a6d3ec;
+  --accent-warm-light: #8a3828;
+  --accent-warm-dark: #e2917e;
+
+  --rule-light: #d7d1c6;
+  --rule-dark: #322e29;
+  --control-border-light: #756e65;
+  --control-border-dark: #8e877c;
+
+  /* Baseline fallback values (light default + OS dark media query) */
+  --color-paper: var(--paper-light);
+  --color-surface: var(--surface-light);
+  --color-surface-raised: var(--surface-raised-light);
+  --color-ink: var(--ink-primary-light);
+  --color-ink-secondary: var(--ink-secondary-light);
+  --color-ink-muted: var(--ink-muted-light);
+  --color-accent: var(--accent-light);
+  --color-accent-strong: var(--accent-strong-light);
+  --color-accent-warm: var(--accent-warm-light);
+  --color-rule: var(--rule-light);
+  --color-control-border: var(--control-border-light);
+
+  @media (prefers-color-scheme: dark) {
+    --color-paper: var(--paper-dark);
+    --color-surface: var(--surface-dark);
+    --color-surface-raised: var(--surface-raised-dark);
+    --color-ink: var(--ink-primary-dark);
+    --color-ink-secondary: var(--ink-secondary-dark);
+    --color-ink-muted: var(--ink-muted-dark);
+    --color-accent: var(--accent-dark);
+    --color-accent-strong: var(--accent-strong-dark);
+    --color-accent-warm: var(--accent-warm-dark);
+    --color-rule: var(--rule-dark);
+    --color-control-border: var(--control-border-dark);
+  }
+
+  /* Modern light-dark() tokens automatically follow root color-scheme */
+  @supports (color: light-dark(white, black)) {
+    --color-paper: light-dark(var(--paper-light), var(--paper-dark));
+    --color-surface: light-dark(var(--surface-light), var(--surface-dark));
+    --color-surface-raised: light-dark(
+      var(--surface-raised-light),
+      var(--surface-raised-dark)
+    );
+    --color-ink: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --color-ink-secondary: light-dark(
+      var(--ink-secondary-light),
+      var(--ink-secondary-dark)
+    );
+    --color-ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --color-accent: light-dark(var(--accent-light), var(--accent-dark));
+    --color-accent-strong: light-dark(
+      var(--accent-strong-light),
+      var(--accent-strong-dark)
+    );
+    --color-accent-warm: light-dark(var(--accent-warm-light), var(--accent-warm-dark));
+    --color-rule: light-dark(var(--rule-light), var(--rule-dark));
+    --color-control-border: light-dark(
+      var(--control-border-light),
+      var(--control-border-dark)
+    );
+  }
+
+  /* Follow system preference by default; mirror manual <meta> override */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--color-accent);
+  scrollbar-gutter: stable;
+
+  /* Editorial typography & layout tokens */
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.90625rem;
+  --text-base: 1.03125rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.65vw, 1.68rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.35rem);
+  --text-3xl: clamp(2.1rem, 1.65rem + 1.8vw, 3.05rem);
+
+  --measure-prose: 65ch;
+  --measure-page: 64rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --space-section: clamp(2.75rem, 2.2rem + 2.5vw, 4.5rem);
+}
+
+/* Fallback token overrides for browsers with :has() but without light-dark() */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name='color-scheme'][content='dark']) {
+    --color-paper: var(--paper-dark);
+    --color-surface: var(--surface-dark);
+    --color-surface-raised: var(--surface-raised-dark);
+    --color-ink: var(--ink-primary-dark);
+    --color-ink-secondary: var(--ink-secondary-dark);
+    --color-ink-muted: var(--ink-muted-dark);
+    --color-accent: var(--accent-dark);
+    --color-accent-strong: var(--accent-strong-dark);
+    --color-accent-warm: var(--accent-warm-dark);
+    --color-rule: var(--rule-dark);
+    --color-control-border: var(--control-border-dark);
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='light']) {
+    --color-paper: var(--paper-light);
+    --color-surface: var(--surface-light);
+    --color-surface-raised: var(--surface-raised-light);
+    --color-ink: var(--ink-primary-light);
+    --color-ink-secondary: var(--ink-secondary-light);
+    --color-ink-muted: var(--ink-muted-light);
+    --color-accent: var(--accent-light);
+    --color-accent-strong: var(--accent-strong-light);
+    --color-accent-warm: var(--accent-warm-light);
+    --color-rule: var(--rule-light);
+    --color-control-border: var(--control-border-light);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-paper: Canvas;
+    --color-surface: Canvas;
+    --color-surface-raised: Canvas;
+    --color-ink: CanvasText;
+    --color-ink-secondary: CanvasText;
+    --color-ink-muted: GrayText;
+    --color-accent: LinkText;
+    --color-accent-strong: LinkText;
+    --color-accent-warm: Highlight;
+    --color-rule: ButtonBorder;
+    --color-control-border: ButtonBorder;
+  }
+}

@@ -1,0 +1,274 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import AcademicIcon from './AcademicIcon.astro';
+import { annotateAuthors, formatBibtexEntry } from '../lib/bibtexFormatter';
+import { scholarProfile } from '../data/scholarProfile';
+
+interface Props {
+  publication: CollectionEntry<'publications'>;
+  compact?: boolean;
+}
+
+const { publication, compact = false } = Astro.props;
+const entry = publication.data;
+const authorSegments = annotateAuthors(entry.authors, scholarProfile.citationName);
+const bibtexText = formatBibtexEntry({
+  citationKey: entry.citationKey,
+  publicationType: entry.publicationType,
+  title: entry.title,
+  authors: entry.authors,
+  venue: entry.venue,
+  year: entry.year,
+  doi: entry.doi,
+  publisher: entry.publisher,
+  url: entry.url,
+});
+---
+
+<article class="publication-entry">
+  <div class="publication-entry__meta">
+    <span class="publication-venue-badge">{entry.venueShort}</span>
+    <span class="publication-year">{entry.year}</span>
+    {entry.doi && <span class="publication-doi">DOI: {entry.doi}</span>}
+  </div>
+
+  <h3 class="publication-entry__title">
+    {entry.url ? (
+      <a href={entry.url} target="_blank" rel="noopener noreferrer">
+        {entry.title}
+      </a>
+    ) : (
+      entry.title
+    )}
+  </h3>
+
+  <p class="publication-entry__authors">
+    {authorSegments.map((segment, index) => (
+      <>
+        {segment.isOwner ? (
+          <strong class="author-self">{segment.name}</strong>
+        ) : (
+          segment.name
+        )}
+        {index < authorSegments.length - 1 ? ', ' : ''}
+      </>
+    ))}
+  </p>
+
+  <p class="publication-entry__venue">
+    <em>{entry.venue}</em>
+    {entry.publisher ? `, ${entry.publisher}` : ''}
+    {entry.presentationNote ? ` — ${entry.presentationNote}` : ''}
+  </p>
+
+  <div class="publication-entry__actions">
+    {entry.url && (
+      <a
+        class="editorial-button"
+        href={entry.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Publisher / DOI</span>
+        <AcademicIcon name="arrow-up-right" size={14} />
+      </a>
+    )}
+    {entry.pdfUrl && (
+      <a
+        class="editorial-button"
+        href={entry.pdfUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>PDF</span>
+        <AcademicIcon name="arrow-up-right" size={14} />
+      </a>
+    )}
+    {entry.codeUrl && (
+      <a
+        class="editorial-button"
+        href={entry.codeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Code</span>
+        <AcademicIcon name="arrow-up-right" size={14} />
+      </a>
+    )}
+    <button
+      type="button"
+      class="editorial-button no-print"
+      data-copy-text={bibtexText}
+      data-copy-default="Copy BibTeX"
+    >
+      <AcademicIcon name="copy" size={14} />
+      <span data-copy-label>Copy BibTeX</span>
+    </button>
+  </div>
+
+  {!compact && (
+    <div class="publication-disclosures">
+      <details class="editorial-details">
+        <summary>Abstract</summary>
+        <p class="editorial-details__body">{entry.abstract}</p>
+      </details>
+
+      <details class="editorial-details no-print">
+        <summary>BibTeX Citation</summary>
+        <pre class="bibtex-block"><code>{bibtexText}</code></pre>
+      </details>
+    </div>
+  )}
+</article>
+
+<style>
+  .publication-entry {
+    display: grid;
+    gap: 0.65rem;
+    padding-block: 1.5rem;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .publication-entry:first-child {
+    padding-block-start: 0;
+  }
+
+  .publication-entry:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .publication-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .publication-venue-badge {
+    padding: 0.15rem 0.5rem;
+    color: var(--color-accent-warm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+
+  .publication-entry__title {
+    font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+    line-height: 1.28;
+  }
+
+  .publication-entry__title a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .publication-entry__title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .publication-entry__authors {
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+  }
+
+  .author-self {
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.18em;
+  }
+
+  .publication-entry__venue {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .publication-entry__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 0.35rem;
+  }
+
+  .publication-disclosures {
+    display: grid;
+    gap: 0.6rem;
+    margin-block-start: 0.4rem;
+  }
+
+  .editorial-details {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    padding: 0.65rem 0.9rem;
+  }
+
+  .editorial-details summary {
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .editorial-details__body {
+    margin-block-start: 0.65rem;
+    max-inline-size: var(--measure-prose);
+    font-size: var(--text-sm);
+  }
+
+  .bibtex-block {
+    margin: 0.75rem 0 0;
+    padding: 0.85rem;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+</style>
+
+<script>
+  import { copyTextWithPort } from '../lib/clipboardCopy';
+
+  function bindCopyButtons(): void {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy-text]');
+    for (const button of buttons) {
+      if (button.dataset.copyBound === 'true') {
+        continue;
+      }
+      button.dataset.copyBound = 'true';
+      button.addEventListener('click', () => {
+        void handleCopyClick(button);
+      });
+    }
+  }
+
+  async function handleCopyClick(button: HTMLButtonElement): Promise<void> {
+    const payload = button.dataset.copyText ?? '';
+    const defaultLabel = button.dataset.copyDefault ?? 'Copy';
+    const labelNode = button.querySelector<HTMLElement>('[data-copy-label]');
+    if (!payload || !navigator.clipboard) {
+      return;
+    }
+    const outcome = await copyTextWithPort(payload, navigator.clipboard);
+    if (!labelNode) {
+      return;
+    }
+    labelNode.textContent = outcome.copied ? 'Copied' : 'Copy failed';
+    window.setTimeout(() => {
+      labelNode.textContent = defaultLabel;
+    }, 1800);
+  }
+
+  bindCopyButtons();
+</script>

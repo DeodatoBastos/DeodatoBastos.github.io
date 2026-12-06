@@ -1,0 +1,86 @@
+---
+import { scholarProfile } from '../data/scholarProfile';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer no-print">
+  <div class="page-shell site-footer__inner">
+    <div class="site-footer__identity">
+      <p class="site-footer__name">{scholarProfile.fullName}</p>
+      <p class="site-footer__affiliations">
+        INA · IROKO (Inria / LIRMM) · University of Montpellier
+      </p>
+    </div>
+
+    <ul class="site-footer__links" aria-label="Academic profiles">
+      {scholarProfile.links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="page-shell site-footer__bottom">
+    <p>
+      &copy; {currentYear} {scholarProfile.fullName}. Built with Astro.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: 1px solid var(--color-rule);
+    padding-block: 2.25rem 2.5rem;
+    margin-block-start: 2rem;
+    background-color: var(--color-surface);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .site-footer__name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .site-footer__affiliations {
+    margin-block-start: 0.25rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__bottom {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  .site-footer__bottom p {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+</style>

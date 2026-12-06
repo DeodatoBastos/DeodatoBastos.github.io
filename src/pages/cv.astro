@@ -1,0 +1,357 @@
+---
+import { getCollection } from 'astro:content';
+import AcademicIcon from '../components/AcademicIcon.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { curriculumVitae } from '../data/curriculumVitae';
+import { scholarProfile } from '../data/scholarProfile';
+import { annotateAuthors } from '../lib/bibtexFormatter';
+import { sortPublicationsDescending } from '../lib/collectionSorters';
+
+const allPublications = await getCollection('publications');
+const publications = sortPublicationsDescending(
+  allPublications.map((entry) => ({
+    year: entry.data.year,
+    title: entry.data.title,
+    entry,
+  }))
+).map((wrapped) => wrapped.entry);
+---
+
+<EditorialLayout
+  title="Curriculum Vitae"
+  description="Online printable Curriculum Vitae of Deodato Vasconcelos Bastos Neto, PhD Researcher in Machine Learning."
+>
+  <section class="page-intro cv-header">
+    <div class="page-shell cv-header__inner">
+      <div>
+        <p class="section-eyebrow">
+          Curriculum Vitae · Updated {curriculumVitae.lastUpdated}
+        </p>
+        <h1>{scholarProfile.fullName}</h1>
+        <p class="cv-subtitle">
+          {scholarProfile.roleTitle} · INA · IROKO (Inria / LIRMM) · University of
+          Montpellier
+        </p>
+        <ul class="cv-contact-strip" aria-label="Academic contact details">
+          <li>
+            <a href={`mailto:${scholarProfile.email}`}>{scholarProfile.email}</a>
+          </li>
+          <li>
+            <a
+              href="https://orcid.org/0009-0004-3806-623X"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ORCID: 0009-0004-3806-623X
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/DeodatoBastos"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/DeodatoBastos
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://scholar.google.com/citations?user=BFVtvNwAAAAJ&hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Scholar
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cv-actions no-print">
+        <button
+          type="button"
+          class="editorial-button editorial-button--primary"
+          data-print-cv
+        >
+          <AcademicIcon name="print" size={16} />
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section cv-section">
+    <div class="page-shell cv-grid">
+      <h2 class="cv-section__title">Research Interests</h2>
+      <div>
+        <p class="cv-inline-list">{scholarProfile.researchInterests.join(' · ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section cv-section">
+    <div class="page-shell cv-grid">
+      <h2 class="cv-section__title">Education</h2>
+      <div class="cv-entries">
+        {curriculumVitae.education.map((edu) => (
+          <article class="cv-entry">
+            <div class="cv-entry__top">
+              <h3>{edu.degree}</h3>
+              <span class="cv-entry__period">{edu.period}</span>
+            </div>
+            <p class="cv-entry__org">{edu.institution}</p>
+            <p class="cv-entry__detail">
+              {edu.focus}
+              {edu.metric ? ` · ${edu.metric}` : ''}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section cv-section">
+    <div class="page-shell cv-grid">
+      <h2 class="cv-section__title">Research &amp; Industry Experience</h2>
+      <div class="cv-entries">
+        {curriculumVitae.experience.map((exp) => (
+          <article class="cv-entry">
+            <div class="cv-entry__top">
+              <h3>
+                {exp.role} — <span class="cv-entry__org-inline">{exp.organization}</span>
+              </h3>
+              <span class="cv-entry__period">{exp.period}</span>
+            </div>
+            <ul class="cv-bullets">
+              {exp.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section cv-section">
+    <div class="page-shell cv-grid">
+      <h2 class="cv-section__title">Publications</h2>
+      <div class="cv-entries">
+        {publications.map((pub) => {
+          const segments = annotateAuthors(pub.data.authors, scholarProfile.citationName);
+          return (
+            <article class="cv-entry">
+              <div class="cv-entry__top">
+                <h3>{pub.data.title}</h3>
+                <span class="cv-entry__period">{pub.data.year}</span>
+              </div>
+              <p class="cv-entry__detail">
+                {segments.map((segment, index) => (
+                  <>
+                    {segment.isOwner ? <strong>{segment.name}</strong> : segment.name}
+                    {index < segments.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+              <p class="cv-entry__org">
+                <em>{pub.data.venue}</em>
+                {pub.data.doi ? ` · DOI: ${pub.data.doi}` : ''}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section cv-section">
+    <div class="page-shell cv-grid">
+      <h2 class="cv-section__title">Leadership &amp; Awards</h2>
+      <div class="cv-entries">
+        {curriculumVitae.leadership.map((item) => (
+          <article class="cv-entry">
+            <div class="cv-entry__top">
+              <h3>
+                {item.title} —{' '}
+                <span class="cv-entry__org-inline">{item.organization}</span>
+              </h3>
+              <span class="cv-entry__period">{item.period}</span>
+            </div>
+            <ul class="cv-bullets">
+              {item.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+
+        {curriculumVitae.awards.map((award) => (
+          <article class="cv-entry">
+            <div class="cv-entry__top">
+              <h3>{award.title}</h3>
+              <span class="cv-entry__period">{award.years}</span>
+            </div>
+            <p class="cv-entry__org">{award.event}</p>
+            <p class="cv-entry__detail">{award.details}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section cv-section">
+    <div class="page-shell cv-grid">
+      <h2 class="cv-section__title">Skills &amp; Languages</h2>
+      <dl class="cv-skills-list">
+        {curriculumVitae.skills.map((group) => (
+          <div class="cv-skills-row">
+            <dt>{group.label}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))}
+        <div class="cv-skills-row">
+          <dt>Languages</dt>
+          <dd>{curriculumVitae.languages.join(', ')}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .cv-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cv-subtitle {
+    margin-block-start: 0.65rem;
+    font-size: var(--text-lg);
+    color: var(--color-ink-secondary);
+  }
+
+  .cv-contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 1.25rem 2.5rem;
+    align-items: start;
+  }
+
+  .cv-section__title {
+    font-size: var(--text-xl);
+  }
+
+  .cv-entries {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .cv-entry {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .cv-entry__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+  }
+
+  .cv-entry__top h3 {
+    font-size: 1.15rem;
+  }
+
+  .cv-entry__org-inline {
+    font-weight: 400;
+    color: var(--color-ink-secondary);
+  }
+
+  .cv-entry__period {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+
+  .cv-entry__org {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .cv-entry__detail,
+  .cv-inline-list {
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+  }
+
+  .cv-bullets {
+    margin: 0.35rem 0 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .cv-bullets li {
+    font-size: var(--text-sm);
+  }
+
+  .cv-skills-list {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cv-skills-row {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 0.35rem 1.25rem;
+  }
+
+  .cv-skills-row dt {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .cv-skills-row dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+  }
+
+  @media (max-width: 780px) {
+    .cv-grid,
+    .cv-skills-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function bindPrintButton(): void {
+    const printButton = document.querySelector<HTMLButtonElement>('[data-print-cv]');
+    if (printButton === null) {
+      return;
+    }
+    printButton.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  bindPrintButton();
+</script>

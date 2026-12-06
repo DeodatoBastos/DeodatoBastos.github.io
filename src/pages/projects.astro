@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { sortProjectsByRelevance } from '../lib/collectionSorters';
+
+const allProjects = await getCollection('projects');
+const orderedProjects = sortProjectsByRelevance(
+  allProjects.map((entry) => ({
+    featured: entry.data.featured,
+    status: entry.data.status,
+    startYear: entry.data.startYear,
+    endYear: entry.data.endYear,
+    title: entry.data.title,
+    entry,
+  }))
+).map((wrapped) => wrapped.entry);
+---
+
+<EditorialLayout
+  title="Projects"
+  description="Research and engineering projects in multimodal retrieval, counterfactual audio-language learning, domain adaptation, and autonomous robotics."
+>
+  <section class="page-intro">
+    <div class="page-shell">
+      <p class="section-eyebrow">Research &amp; Engineering</p>
+      <h1>Research Projects</h1>
+      <p class="page-intro__lead">
+        Selected doctoral, graduate, and applied research initiatives spanning multimodal
+        retrieval, contrastive representation learning, domain adaptation, and multi-agent
+        robotics.
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell projects-stack">
+      {orderedProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .projects-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.35rem;
+  }
+</style>

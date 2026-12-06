@@ -1,0 +1,86 @@
+---
+import AcademicIcon from './AcademicIcon.astro';
+---
+
+<button type="button" class="theme-toggle editorial-button no-print" data-theme-toggle>
+  <span class="theme-option theme-option--to-dark">
+    <AcademicIcon name="moon" size={15} />
+    <span class="sr-only">Switch to dark theme</span>
+  </span>
+  <span class="theme-option theme-option--to-light">
+    <AcademicIcon name="sun" size={15} />
+    <span class="sr-only">Switch to light theme</span>
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    padding: 0.4rem 0.6rem;
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+  }
+
+  .theme-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Default (light rendered): show action to switch to dark */
+  .theme-option--to-light {
+    display: none;
+  }
+
+  /* When system prefers dark and no light override is active: show switch-to-light */
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not(:has(> head > meta[name='color-scheme'][content='light'])))
+      .theme-option--to-dark {
+      display: none;
+    }
+
+    :global(:root:not(:has(> head > meta[name='color-scheme'][content='light'])))
+      .theme-option--to-light {
+      display: inline-flex;
+    }
+  }
+
+  /* Explicit dark override always shows switch-to-light */
+  :global(:root:has(> head > meta[name='color-scheme'][content='dark']))
+    .theme-option--to-dark {
+    display: none;
+  }
+
+  :global(:root:has(> head > meta[name='color-scheme'][content='dark']))
+    .theme-option--to-light {
+    display: inline-flex;
+  }
+</style>
+
+<script>
+  import {
+    syncMetaFromStorage,
+    toggleColorSchemeOverride,
+  } from '../lib/colorSchemeController';
+  import {
+    COLOR_SCHEME_STORAGE_KEY,
+    createBrowserColorSchemePorts,
+  } from '../lib/browserColorSchemeAdapters';
+
+  function bindColorSchemeToggle(): void {
+    const toggleButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    const ports = createBrowserColorSchemePorts(document);
+    if (toggleButton === null || ports === null) {
+      return;
+    }
+    toggleButton.addEventListener('click', () => {
+      toggleColorSchemeOverride(ports);
+    });
+    window.addEventListener('storage', (event: StorageEvent) => {
+      if (event.key === COLOR_SCHEME_STORAGE_KEY || event.key === null) {
+        syncMetaFromStorage(ports);
+      }
+    });
+  }
+
+  bindColorSchemeToggle();
+</script>

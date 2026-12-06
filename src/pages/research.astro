@@ -1,0 +1,178 @@
+---
+import AcademicIcon from '../components/AcademicIcon.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { scholarProfile } from '../data/scholarProfile';
+
+const topic = scholarProfile.doctoralResearch;
+---
+
+<EditorialLayout
+  title="Research"
+  description="Doctoral research of Deodato Vasconcelos Bastos Neto on Interactive Latent Concept Retrieval (ILCR) for Cultural Heritage Archives."
+>
+  <section class="page-intro">
+    <div class="page-shell">
+      <p class="section-eyebrow">Doctoral Research · {topic.period}</p>
+      <h1>{topic.title}</h1>
+      <p class="page-intro__lead">{topic.leadSummary}</p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell research-motivation">
+      <div>
+        <p class="section-eyebrow">Context &amp; Motivation</p>
+        <h2>Beyond Single-Turn Text-to-Image Search</h2>
+      </div>
+      <div class="prose-block">
+        <p>{topic.motivation}</p>
+        <p>
+          Rather than treating exploratory search as a static one-shot query or a fixed
+          single-target lookup, ILCR models retrieval as an iterative dialogue over
+          multimodal evidence—supporting intents compatible with multiple relevant
+          archival items and adapting as the user refines what they are looking for.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Research Agenda</p>
+          <h2>Core Objectives</h2>
+        </div>
+      </div>
+
+      <div class="objectives-grid">
+        {topic.pillars.map((pillar) => (
+          <article class="objective-card card-surface">
+            <div class="objective-card__head">
+              <span class="objective-card__num">{pillar.number}</span>
+              <h3>{pillar.title}</h3>
+            </div>
+            <p>{pillar.summary}</p>
+            <ul class="tag-list" aria-label="Pillar keywords">
+              {pillar.keywords.map((keyword) => (
+                <li class="tag-pill">{keyword}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="page-shell">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Institutional Context</p>
+          <h2>Affiliations</h2>
+        </div>
+      </div>
+
+      <div class="affiliations-grid">
+        {scholarProfile.affiliations.map((affiliation) => (
+          <article class="affiliation-card card-surface">
+            <p class="affiliation-card__short">{affiliation.shortName}</p>
+            <h3>{affiliation.name}</h3>
+            <p class="affiliation-card__role">{affiliation.role}</p>
+            <a
+              class="affiliation-card__link"
+              href={affiliation.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Institution website</span>
+              <AcademicIcon name="arrow-up-right" size={14} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .research-motivation {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+  }
+
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .objective-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .objective-card__head {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .objective-card__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-warm);
+    letter-spacing: 0.08em;
+  }
+
+  .objective-card p {
+    font-size: var(--text-sm);
+    flex: 1 0 auto;
+  }
+
+  .affiliations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .affiliation-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .affiliation-card__short {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-warm);
+    letter-spacing: 0.08em;
+  }
+
+  .affiliation-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .affiliation-card__role {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    flex: 1 0 auto;
+  }
+
+  .affiliation-card__link {
+    margin-block-start: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  @media (max-width: 780px) {
+    .research-motivation {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
