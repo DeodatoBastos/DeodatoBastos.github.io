@@ -81,7 +81,7 @@ export const curriculumVitae: CurriculumVitaeData = {
       period: 'Nov 2026 – Present',
       category: 'research',
       bullets: [
-        'Investigating Interactive Latent Concept Retrieval (ILCR) for exploratory multimodal search over million-scale cultural heritage archives.',
+        'Investigating Interactive Latent Concept Retrieval (ILCR) for exploratory multimodal search over million-scale visual collections, with cultural heritage archives at INA as the primary application context.',
         'Designing VLM-driven multi-turn evaluation benchmarks, probabilistic multimodal belief states (SigLIP2, DINOv3), and information-gain interaction policies.',
       ],
     },

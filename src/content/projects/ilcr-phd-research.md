@@ -8,7 +8,7 @@ endYear: 2029
 status: 'ongoing'
 category: 'doctoral-research'
 featured: true
-summary: 'Formulating interactive multimodal retrieval as dynamic probabilistic intent inference over million-scale cultural heritage archives, combining VLM-driven benchmarks, complementary embeddings, and information-gain action selection.'
+summary: 'Formulating interactive multimodal retrieval as dynamic probabilistic intent inference over million-scale visual collections—applied primarily to cultural heritage archives at INA, while aiming to generalize across diverse large-scale image domains.'
 highlights:
   - 'Controlled multi-turn evaluation benchmarks using Qwen3-VL with retrieval-space ambiguity and multi-target intents.'
   - 'Uncertainty-aware multimodal belief states combining SigLIP2 vision-language and DINOv3 visual representations.'

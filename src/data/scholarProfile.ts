@@ -64,7 +64,7 @@ export const scholarProfile: ScholarProfile = {
   location: 'France (Montpellier / Paris region)',
   email: 'dvasconcelosbastos@ina.fr',
   bioParagraphs: [
-    'I am a PhD researcher in Machine Learning working on Interactive Latent Concept Retrieval for cultural heritage archives, jointly affiliated with the Institut National de l’Audiovisuel (INA), the IROKO team (Inria / LIRMM), and the University of Montpellier.',
+    'I am a PhD researcher in Machine Learning working on Interactive Latent Concept Retrieval (ILCR), jointly affiliated with the Institut National de l’Audiovisuel (INA), the IROKO team (Inria / LIRMM), and the University of Montpellier. While my primary application context is large-scale cultural heritage archives at INA, the methods are designed to generalize to broader visual collections.',
     'Before starting my doctorate, I completed the MVA Master of Science (Mathématiques, Vision, Apprentissage) at ENS Paris-Saclay alongside the Diplôme d’Ingénieur at École CentraleSupélec, following a B.Eng. in Computer Engineering from the Aeronautics Institute of Technology (ITA) in Brazil.',
   ],
   researchInterests: [
@@ -73,7 +73,7 @@ export const scholarProfile: ScholarProfile = {
     'Active Learning & Relevance Feedback',
     'Bayesian Experimental Design',
     'Representation Learning',
-    'Cultural Heritage Archives',
+    'Large-Scale Visual Collections',
   ],
   affiliations: [
     {
@@ -137,9 +137,9 @@ export const scholarProfile: ScholarProfile = {
     acronym: 'ILCR',
     period: '2026 – 2029',
     leadSummary:
-      'Studying how an interactive retrieval agent can progressively infer a user’s hidden, evolving semantic intent across multi-turn multimodal interactions over million-scale cultural heritage archives.',
+      'Studying how an interactive retrieval agent can progressively infer a user’s hidden, evolving semantic intent across multi-turn multimodal interactions over million-scale visual collections—motivated primarily by cultural heritage archives at INA, with broader applicability to domains such as large-scale scientific or biodiversity image datasets.',
     motivation:
-      'Modern vision-language models have transformed direct text-to-image retrieval, yet exploratory archival search rarely begins with a fully specified query. Archivists and researchers often hold a partial or shifting mental representation of what they seek, and many archival items may satisfy the same underlying intent. Interactive Latent Concept Retrieval (ILCR) addresses this setting beyond single-turn reformulation or fixed single-target search.',
+      'Modern vision-language models have transformed direct text-to-image retrieval, yet exploratory search across massive visual collections rarely begins with a fully specified query. Whether exploring cultural heritage archives or other domain-specific image datasets, users often hold a partial or shifting mental representation of what they seek, and many images may satisfy the same underlying intent. Interactive Latent Concept Retrieval (ILCR) addresses this setting beyond single-turn reformulation or fixed single-target search.',
     pillars: [
       {
         number: '01',
@@ -164,9 +164,9 @@ export const scholarProfile: ScholarProfile = {
       },
       {
         number: '04',
-        title: 'Scalable Archival Inference',
+        title: 'Scalable Large-Collection Inference',
         summary:
-          'Operating interactively across millions of cultural heritage images by combining pre-computed vector indexes and lightweight online belief updates with selective VLM reasoning and reranking on compact candidate sets.',
+          'Operating interactively across millions of images—from cultural heritage archives to other large-scale visual datasets—by combining pre-computed vector indexes and lightweight online belief updates with selective VLM reasoning and reranking on compact candidate sets.',
         keywords: ['Million-Scale Indexing', 'Online Updates', 'Selective Reranking'],
       },
     ],
@@ -176,7 +176,7 @@ export const scholarProfile: ScholarProfile = {
       dateLabel: 'Nov 2026',
       headline: 'Started PhD in Machine Learning',
       detail:
-        'Joined INA, the IROKO team (Inria / LIRMM), and the University of Montpellier to work on Interactive Latent Concept Retrieval for cultural heritage archives.',
+        'Joined INA, the IROKO team (Inria / LIRMM), and the University of Montpellier to work on Interactive Latent Concept Retrieval across large-scale visual collections, with cultural heritage archives as the primary application domain.',
     },
     {
       dateLabel: 'Oct 2026',
